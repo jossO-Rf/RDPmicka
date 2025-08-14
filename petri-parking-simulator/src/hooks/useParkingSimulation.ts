@@ -193,6 +193,20 @@ export const useParkingSimulation = () => {
         return currentNet;
       }
 
+      // Logique spéciale pour les sorties : déclencher car_leaves_space aléatoirement
+      const occupiedPlace = currentNet.places.find(p => p.id === "occupied_spaces");
+      const leavesTransition = currentNet.transitions.find(t => t.id === "car_leaves_space");
+      
+      if (occupiedPlace && leavesTransition && occupiedPlace.tokens > 0) {
+        // 20% de chance qu'une voiture parte à chaque étape si le parking n'est pas vide
+        if (Math.random() < 0.2) {
+          const newNet = fireTransition("car_leaves_space", currentNet);
+          addEvent("car_exit", "Une voiture quitte sa place de parking");
+          updateStats(newNet);
+          return newNet;
+        }
+      }
+
       // Choisir une transition aléatoirement parmi celles activées
       const randomTransition = enabledTransitions[Math.floor(Math.random() * enabledTransitions.length)];
       const newNet = fireTransition(randomTransition.id, currentNet);

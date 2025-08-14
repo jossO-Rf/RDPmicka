@@ -5,10 +5,11 @@ import { ParkingStats } from "@/components/ParkingStats";
 import { EventLog } from "@/components/EventLog";
 import { LogicExplanation } from "@/components/LogicExplanation";
 import { StepByStepSimulation } from "@/components/StepByStepSimulation";
+import { ConceptExplanation } from "@/components/ConceptExplanation";
 import { useParkingSimulation } from "@/hooks/useParkingSimulation";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Car, Network, BarChart3, ScrollText, Brain, PlayCircle } from "lucide-react";
+import { Car, Network, BarChart3, ScrollText, Brain, PlayCircle, BookOpen } from "lucide-react";
 
 export default function App() {
   const {
@@ -73,11 +74,11 @@ export default function App() {
             <ParkingStats stats={parkingStats} />
             
             <Card className="p-6">
-              <Tabs defaultValue="events" className="w-full">
-                <TabsList className="grid w-full grid-cols-4">
-                  <TabsTrigger value="events" className="flex items-center gap-2">
-                    <ScrollText className="w-4 h-4" />
-                    Événements
+              <Tabs defaultValue="concepts" className="w-full">
+                <TabsList className="grid w-full grid-cols-5">
+                  <TabsTrigger value="concepts" className="flex items-center gap-2">
+                    <BookOpen className="w-4 h-4" />
+                    Concepts
                   </TabsTrigger>
                   <TabsTrigger value="logic" className="flex items-center gap-2">
                     <Brain className="w-4 h-4" />
@@ -87,13 +88,17 @@ export default function App() {
                     <PlayCircle className="w-4 h-4" />
                     Pas-à-Pas
                   </TabsTrigger>
+                  <TabsTrigger value="events" className="flex items-center gap-2">
+                    <ScrollText className="w-4 h-4" />
+                    Événements
+                  </TabsTrigger>
                   <TabsTrigger value="analysis" className="flex items-center gap-2">
                     <BarChart3 className="w-4 h-4" />
                     Analyse
                   </TabsTrigger>
                 </TabsList>
-                <TabsContent value="events">
-                  <EventLog events={events} />
+                <TabsContent value="concepts">
+                  <ConceptExplanation />
                 </TabsContent>
                 <TabsContent value="logic">
                   <LogicExplanation 
@@ -103,6 +108,9 @@ export default function App() {
                 </TabsContent>
                 <TabsContent value="stepby">
                   <StepByStepSimulation initialNet={petriNet} />
+                </TabsContent>
+                <TabsContent value="events">
+                  <EventLog events={events} />
                 </TabsContent>
                 <TabsContent value="analysis">
                   <div className="space-y-4">
